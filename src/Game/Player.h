@@ -15,10 +15,12 @@ public:
     float GetY() const { return m_y; }
     float GetWidth() const { return m_width; }
     float GetHeight() const { return m_height; }
+    float GetVelocityY() const { return m_vy; }
     bool IsGrounded() const { return m_isGrounded; }
+    bool IsJumpHolding() const { return m_isJumpHolding; }
 
 private:
-    void HandleJump_(const Input& input);
+    void HandleJump_(float dt);
     void ApplyGravity_(float dt);
     void UpdatePosition_(float dt);
     void ClampToGround_();
@@ -34,6 +36,14 @@ private:
     float m_gravity = 2200.0f;
     float m_jumpVelocity = -820.0f;
 
+    float m_lowJumpRate = 0.45f;
+    float m_jumpHoldGravityRate = 0.45f;
+    float m_maxJumpHoldTime = 0.18f;
+    float m_jumpHoldTimer = 0.0f;
+
     float m_groundY = 620.0f;
+
     bool m_isGrounded = false;
+    bool m_isJumpHolding = false;
+    bool m_prevJumpKey = false;
 };

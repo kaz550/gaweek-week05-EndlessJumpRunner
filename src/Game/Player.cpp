@@ -12,12 +12,16 @@ void Player::Reset(float x, float groundY)
     m_groundY = groundY;
     m_y = m_groundY - m_height;
     m_vy = 0.0f;
+
+    m_jumpHoldTimer = 0.0f;
     m_isGrounded = true;
+    m_isJumpHolding = false;
+    m_prevJumpKey = false;
 }
 
 void Player::Update(float dt, const Input& input)
 {
-    HandleJump_(input);
+    HandleJump_(dt);
     ApplyGravity_(dt);
     UpdatePosition_(dt);
     ClampToGround_();
@@ -34,21 +38,54 @@ void Player::Draw() const
     DrawBox(left + 8, top + 8, right - 8, top + 18, GetColor(255, 220, 220), TRUE);
 }
 
-void Player::HandleJump_(const Input& input)
+void Player::HandleJump_(float dt)
 {
-    if (m_isGrounded && CheckHitKey(KEY_INPUT_SPACE))
+    const bool jumpKey = CheckHitKey(KEY_INPUT_SPACE) != 0;
+    const bool jumpPressed = jumpKey && !m_prevJumpKey;
+    const bool jumpReleased = !jumpKey && m_prevJumpKey;
+
+    if (m_isGrounded && jumpPressed)
     {
         m_vy = m_jumpVelocity;
         m_isGrounded = false;
+        m_isJumpHolding = true;
+        m_jumpHoldTimer = 0.0f;
     }
+
+    if (m_isJumpHolding)
+    {
+        m_jumpHoldTimer += dt;
+
+        if (!jumpKey || m_jumpHoldTimer >= m_maxJumpHoldTime || m_vy >= 0.0f)
+        {
+            m_isJumpHolding = false;
+        }
+    }
+
+    if (jumpReleased && m_vy < 0.0f)
+    {
+        m_vy *= m_lowJumpRate;
+        m_isJumpHolding = false;
+    }
+
+    m_prevJumpKey = jumpKey;
 }
 
 void Player::ApplyGravity_(float dt)
 {
-    if (!m_isGrounded)
+    if (m_isGrounded)
     {
-        m_vy += m_gravity * dt;
+        return;
     }
+
+    float gravityRate = 1.0f;
+
+    if (m_isJumpHolding && m_vy < 0.0f)
+    {
+        gravityRate = m_jumpHoldGravityRate;
+    }
+
+    m_vy += m_gravity * gravityRate * dt;
 }
 
 void Player::UpdatePosition_(float dt)
@@ -65,6 +102,8 @@ void Player::ClampToGround_()
         m_y = m_groundY - m_height;
         m_vy = 0.0f;
         m_isGrounded = true;
+        m_isJumpHolding = false;
+        m_jumpHoldTimer = 0.0f;
     }
     else
     {

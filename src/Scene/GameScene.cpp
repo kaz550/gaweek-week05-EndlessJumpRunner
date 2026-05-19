@@ -47,12 +47,14 @@ void GameScene::Draw()
     m_player.Draw();
 
     DrawFormatString(24, 24, GetColor(255, 255, 255), "SCORE : %.0f", m_distance);
-    DrawString(24, 56, "Week5 Day1 - Physics Base", GetColor(220, 220, 220));
-    DrawString(24, 88, "Decide : Jump", GetColor(220, 220, 220));
+    DrawString(24, 56, "Week5 Day2 - Variable Jump", GetColor(220, 220, 220));
+    DrawString(24, 88, "Space : Jump / Hold to jump higher", GetColor(220, 220, 220));
     DrawString(24, 120, "B : Debug GameOver", GetColor(220, 220, 220));
 
     DrawFormatString(24, 176, GetColor(180, 180, 180), "PlayerY  : %.1f", m_player.GetY());
-    DrawFormatString(24, 208, GetColor(180, 180, 180), "Grounded : %s", m_player.IsGrounded() ? "true" : "false");
+    DrawFormatString(24, 208, GetColor(180, 180, 180), "VelocityY: %.1f", m_player.GetVelocityY());
+    DrawFormatString(24, 240, GetColor(180, 180, 180), "Grounded : %s", m_player.IsGrounded() ? "true" : "false");
+    DrawFormatString(24, 272, GetColor(180, 180, 180), "Holding  : %s", m_player.IsJumpHolding() ? "true" : "false");
 
     if (m_isGameOver)
     {
@@ -66,10 +68,10 @@ void GameScene::UpdateGame_(float dt, const Input& input)
 {
     m_player.Update(dt, input);
 
-    // Day1ではまだスクロール速度クラスを用意しないため、仮の速度で距離だけ加算する
+    // Day2でもまだスクロール速度クラスは用意しないため、仮の速度で距離だけ加算する
     m_distance += 220.0f * dt;
 
-    // Day1時点でResult遷移の流れを確認するためのデバッグ用GameOver
+    // Result遷移確認用のデバッグGameOver
     if (CheckHitKey(KEY_INPUT_B))
     {
         RequestGameOver_();
