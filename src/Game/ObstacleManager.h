@@ -1,5 +1,6 @@
 #pragma once
 #include "Obstacle.h"
+#include "Aabb.h"
 #include <vector>
 
 class ObstacleManager
@@ -8,6 +9,8 @@ public:
     void Reset();
     void Update(float dt, float scrollSpeed);
     void Draw() const;
+
+    bool CheckCollision(const Aabb& playerAabb) const;
 
     int GetObstacleCount() const { return static_cast<int>(m_obstacles.size()); }
 

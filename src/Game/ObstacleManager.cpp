@@ -36,6 +36,19 @@ void ObstacleManager::Draw() const
     }
 }
 
+bool ObstacleManager::CheckCollision(const Aabb& playerAabb) const
+{
+    for (const auto& obstacle : m_obstacles)
+    {
+        if (IsHitAabb(playerAabb, obstacle.GetAabb()))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void ObstacleManager::SpawnObstacle_()
 {
     const float height = CreateRandomHeight_();

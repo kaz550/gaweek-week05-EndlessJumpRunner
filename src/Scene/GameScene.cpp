@@ -46,9 +46,9 @@ void GameScene::Draw()
     m_player.Draw();
 
     DrawFormatString(24, 24, GetColor(255, 255, 255), "SCORE : %.0f", m_distance);
-    DrawString(24, 56, "Week5 Day4 - Obstacles", GetColor(220, 220, 220));
+    DrawString(24, 56, "Week5 Day5 - Collision", GetColor(220, 220, 220));
     DrawString(24, 88, "Space : Jump / Hold to jump higher", GetColor(220, 220, 220));
-    DrawString(24, 120, "B : Debug GameOver", GetColor(220, 220, 220));
+    DrawString(24, 120, "Hit obstacle : GameOver", GetColor(220, 220, 220));
 
     DrawFormatString(24, 176, GetColor(180, 180, 180), "PlayerY       : %.1f", m_player.GetY());
     DrawFormatString(24, 208, GetColor(180, 180, 180), "VelocityY     : %.1f", m_player.GetVelocityY());
@@ -71,8 +71,7 @@ void GameScene::UpdateGame_(float dt, const Input& input)
     UpdateScroll_(dt);
     m_obstacleManager.Update(dt, m_scrollSpeed);
 
-    // Result遷移確認用のデバッグGameOver
-    if (CheckHitKey(KEY_INPUT_B))
+    if (m_obstacleManager.CheckCollision(m_player.GetAabb()))
     {
         RequestGameOver_();
     }

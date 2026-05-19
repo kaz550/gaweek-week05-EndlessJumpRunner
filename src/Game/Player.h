@@ -1,4 +1,5 @@
 #pragma once
+#include "Aabb.h"
 
 class Input;
 
@@ -10,6 +11,8 @@ public:
     void Reset(float x, float groundY);
     void Update(float dt, const Input& input);
     void Draw() const;
+
+    Aabb GetAabb() const;
 
     float GetX() const { return m_x; }
     float GetY() const { return m_y; }

@@ -49,3 +49,19 @@ void Obstacle::Draw() const
         FALSE
     );
 }
+
+Aabb Obstacle::GetAabb() const
+{
+    Aabb aabb;
+
+    // OŠpŒ`‚ÌŒ©‚½–Ú‚É‘Î‚µ‚ÄA­‚µ“à‘¤‚É”»’è‚ğì‚é
+    const float marginX = 8.0f;
+    const float marginTop = 10.0f;
+
+    aabb.l = m_x + marginX;
+    aabb.t = m_y + marginTop;
+    aabb.r = m_x + m_width - marginX;
+    aabb.b = m_groundY;
+
+    return aabb;
+}

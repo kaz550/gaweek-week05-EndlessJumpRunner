@@ -38,6 +38,22 @@ void Player::Draw() const
     DrawBox(left + 8, top + 8, right - 8, top + 18, GetColor(255, 220, 220), TRUE);
 }
 
+Aabb Player::GetAabb() const
+{
+    Aabb aabb;
+
+    // Œ©‚½–Ú‚æ‚è­‚µ‚¾‚¯¬‚³‚­‚µ‚ÄA—•ss‚ÈÚGŠ´‚ğŒ¸‚ç‚·
+    const float marginX = 4.0f;
+    const float marginY = 4.0f;
+
+    aabb.l = m_x + marginX;
+    aabb.t = m_y + marginY;
+    aabb.r = m_x + m_width - marginX;
+    aabb.b = m_y + m_height - marginY;
+
+    return aabb;
+}
+
 void Player::HandleJump_(float dt)
 {
     const bool jumpKey = CheckHitKey(KEY_INPUT_SPACE) != 0;

@@ -1,4 +1,5 @@
 #pragma once
+#include "Aabb.h"
 
 class Obstacle
 {
@@ -8,6 +9,8 @@ public:
 
     void Update(float dt, float scrollSpeed);
     void Draw() const;
+
+    Aabb GetAabb() const;
 
     bool IsAlive() const { return m_isAlive; }
 
