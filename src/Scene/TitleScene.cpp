@@ -58,8 +58,9 @@ void TitleScene::Draw()
 
 	DrawString(40, 170, "Jump: Space / PadA", gray);
 	DrawString(40, 200, "Variable Jump: Hold Space to jump higher", gray);
-	DrawString(40, 230, "Decide: Launch", gray);
-	DrawString(40, 260, "Back: Esc/PadB (Debug)  F1: Toggle FPS  F2: Toggle LOW", gray);
+	DrawString(40, 230, "Obstacle: Avoid triangle blocks", gray);
+	DrawString(40, 260, "Decide: Launch", gray);
+	DrawString(40, 290, "Back: Esc/PadB (Debug)  F1: Toggle FPS  F2: Toggle LOW", gray);
 
 	char buf[128];
 	std::snprintf(buf, sizeof(buf), "HI-SCORE: %.2f", m_mgr->Context().hiScore);

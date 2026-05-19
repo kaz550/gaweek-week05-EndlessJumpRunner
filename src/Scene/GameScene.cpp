@@ -13,9 +13,13 @@ GameScene::GameScene(SceneManager* mgr)
 void GameScene::Enter()
 {
     m_distance = 0.0f;
+    m_scrollSpeed = BASE_SCROLL_SPEED;
+    m_scrollOffset = 0.0f;
+    m_elapsedTime = 0.0f;
     m_isGameOver = false;
 
     m_player.Reset(PLAYER_START_X, static_cast<float>(GROUND_Y));
+    m_obstacleManager.Reset();
 }
 
 void GameScene::Update(float dt, const Input& input)
@@ -36,25 +40,22 @@ void GameScene::Draw()
 {
     DrawBox(0, 0, SCREEN_W, SCREEN_H, GetColor(20, 20, 30), TRUE);
 
-    DrawBox(0, GROUND_Y, SCREEN_W, SCREEN_H, GetColor(70, 110, 70), TRUE);
-    DrawLine(0, GROUND_Y, SCREEN_W, GROUND_Y, GetColor(255, 255, 255));
+    DrawGround_();
 
-    for (int x = 0; x < SCREEN_W; x += 64)
-    {
-        DrawLine(x, GROUND_Y, x + 24, GROUND_Y - 20, GetColor(90, 140, 90));
-    }
-
+    m_obstacleManager.Draw();
     m_player.Draw();
 
     DrawFormatString(24, 24, GetColor(255, 255, 255), "SCORE : %.0f", m_distance);
-    DrawString(24, 56, "Week5 Day2 - Variable Jump", GetColor(220, 220, 220));
+    DrawString(24, 56, "Week5 Day4 - Obstacles", GetColor(220, 220, 220));
     DrawString(24, 88, "Space : Jump / Hold to jump higher", GetColor(220, 220, 220));
     DrawString(24, 120, "B : Debug GameOver", GetColor(220, 220, 220));
 
-    DrawFormatString(24, 176, GetColor(180, 180, 180), "PlayerY  : %.1f", m_player.GetY());
-    DrawFormatString(24, 208, GetColor(180, 180, 180), "VelocityY: %.1f", m_player.GetVelocityY());
-    DrawFormatString(24, 240, GetColor(180, 180, 180), "Grounded : %s", m_player.IsGrounded() ? "true" : "false");
-    DrawFormatString(24, 272, GetColor(180, 180, 180), "Holding  : %s", m_player.IsJumpHolding() ? "true" : "false");
+    DrawFormatString(24, 176, GetColor(180, 180, 180), "PlayerY       : %.1f", m_player.GetY());
+    DrawFormatString(24, 208, GetColor(180, 180, 180), "VelocityY     : %.1f", m_player.GetVelocityY());
+    DrawFormatString(24, 240, GetColor(180, 180, 180), "Grounded      : %s", m_player.IsGrounded() ? "true" : "false");
+    DrawFormatString(24, 272, GetColor(180, 180, 180), "Holding       : %s", m_player.IsJumpHolding() ? "true" : "false");
+    DrawFormatString(24, 304, GetColor(180, 180, 180), "ScrollSpeed   : %.1f", m_scrollSpeed);
+    DrawFormatString(24, 336, GetColor(180, 180, 180), "ObstacleCount : %d", m_obstacleManager.GetObstacleCount());
 
     if (m_isGameOver)
     {
@@ -67,14 +68,46 @@ void GameScene::Draw()
 void GameScene::UpdateGame_(float dt, const Input& input)
 {
     m_player.Update(dt, input);
-
-    // Day2でもまだスクロール速度クラスは用意しないため、仮の速度で距離だけ加算する
-    m_distance += 220.0f * dt;
+    UpdateScroll_(dt);
+    m_obstacleManager.Update(dt, m_scrollSpeed);
 
     // Result遷移確認用のデバッグGameOver
     if (CheckHitKey(KEY_INPUT_B))
     {
         RequestGameOver_();
+    }
+}
+
+void GameScene::UpdateScroll_(float dt)
+{
+    m_elapsedTime += dt;
+
+    m_scrollSpeed = BASE_SCROLL_SPEED + m_elapsedTime * SPEED_UP_RATE;
+
+    if (m_scrollSpeed > MAX_SCROLL_SPEED)
+    {
+        m_scrollSpeed = MAX_SCROLL_SPEED;
+    }
+
+    m_scrollOffset += m_scrollSpeed * dt;
+
+    if (m_scrollOffset >= GROUND_PATTERN_INTERVAL)
+    {
+        m_scrollOffset -= GROUND_PATTERN_INTERVAL;
+    }
+
+    m_distance += m_scrollSpeed * dt;
+}
+
+void GameScene::DrawGround_() const
+{
+    DrawBox(0, GROUND_Y, SCREEN_W, SCREEN_H, GetColor(70, 110, 70), TRUE);
+    DrawLine(0, GROUND_Y, SCREEN_W, GROUND_Y, GetColor(255, 255, 255));
+
+    for (float x = -m_scrollOffset; x < SCREEN_W + GROUND_PATTERN_INTERVAL; x += GROUND_PATTERN_INTERVAL)
+    {
+        const int ix = static_cast<int>(x);
+        DrawLine(ix, GROUND_Y, ix + 24, GROUND_Y - 20, GetColor(90, 140, 90));
     }
 }
 

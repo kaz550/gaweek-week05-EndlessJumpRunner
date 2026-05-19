@@ -137,6 +137,8 @@
     <ClCompile Include="src\Core\Quality.cpp" />
     <ClCompile Include="src\Core\Time.cpp" />
     <ClCompile Include="src\Game\Enemy.cpp" />
+    <ClCompile Include="src\Game\Obstacle.cpp" />
+    <ClCompile Include="src\Game\ObstacleManager.cpp" />
     <ClCompile Include="src\Game\Player.cpp" />
     <ClCompile Include="src\Game\Score.cpp" />
     <ClCompile Include="src\Game\TileMap.cpp" />
@@ -160,6 +162,8 @@
     <ClInclude Include="src\Game\Collision.h" />
     <ClInclude Include="src\Game\Enemy.h" />
     <ClInclude Include="src\Game\GridPos.h" />
+    <ClInclude Include="src\Game\Obstacle.h" />
+    <ClInclude Include="src\Game\ObstacleManager.h" />
     <ClInclude Include="src\Game\Player.h" />
     <ClInclude Include="src\Game\Score.h" />
     <ClInclude Include="src\Game\TileMap.h" />
