@@ -36,16 +36,10 @@
     <ClCompile Include="src\Core\Time.cpp">
       <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="src\Game\Enemy.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
     <ClCompile Include="src\Game\Player.cpp">
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="src\Game\Score.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Game\TileMap.cpp">
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="src\Input\Input.cpp">
@@ -104,9 +98,6 @@
     <ClInclude Include="src\Game\Collision.h">
       <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="src\Game\Enemy.h">
-      <Filter>Game</Filter>
-    </ClInclude>
     <ClInclude Include="src\Game\GridPos.h">
       <Filter>Game</Filter>
     </ClInclude>
@@ -114,9 +105,6 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="src\Game\Score.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Game\TileMap.h">
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="src\Game\Vec2.h">
