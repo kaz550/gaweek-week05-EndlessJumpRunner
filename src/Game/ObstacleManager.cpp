@@ -6,18 +6,20 @@ void ObstacleManager::Reset()
 {
     m_obstacles.clear();
     m_spawnTimer = 0.0f;
-    m_nextSpawnInterval = CreateNextSpawnInterval_();
+    m_currentDifficulty = 0.0f;
+    m_nextSpawnInterval = CreateNextSpawnInterval_(m_currentDifficulty);
 }
 
-void ObstacleManager::Update(float dt, float scrollSpeed)
+void ObstacleManager::Update(float dt, float scrollSpeed, float difficulty)
 {
+    m_currentDifficulty = difficulty;
     m_spawnTimer += dt;
 
     if (m_spawnTimer >= m_nextSpawnInterval)
     {
         SpawnObstacle_();
         m_spawnTimer = 0.0f;
-        m_nextSpawnInterval = CreateNextSpawnInterval_();
+        m_nextSpawnInterval = CreateNextSpawnInterval_(m_currentDifficulty);
     }
 
     for (auto& obstacle : m_obstacles)
@@ -51,7 +53,7 @@ bool ObstacleManager::CheckCollision(const Aabb& playerAabb) const
 
 void ObstacleManager::SpawnObstacle_()
 {
-    const float height = CreateRandomHeight_();
+    const float height = CreateRandomHeight_(m_currentDifficulty);
     const float x = SCREEN_W + 40.0f;
 
     m_obstacles.emplace_back(x, GROUND_Y, OBSTACLE_WIDTH, height);
@@ -72,14 +74,39 @@ void ObstacleManager::RemoveDeadObstacles_()
     );
 }
 
-float ObstacleManager::CreateNextSpawnInterval_() const
+float ObstacleManager::CreateNextSpawnInterval_(float difficulty) const
 {
-    // 0.9〜1.7秒程度
-    return 0.9f + static_cast<float>(GetRand(80)) / 100.0f;
+    // 難易度が上がるほど、少しずつ出現間隔を短くする
+    float baseMin = 1.00f - difficulty * 0.20f;
+    float baseMax = 1.70f - difficulty * 0.30f;
+
+    if (baseMin < 0.65f)
+    {
+        baseMin = 0.65f;
+    }
+
+    if (baseMax < 1.05f)
+    {
+        baseMax = 1.05f;
+    }
+
+    const int randomValue = GetRand(100);
+    const float rate = static_cast<float>(randomValue) / 100.0f;
+
+    return baseMin + (baseMax - baseMin) * rate;
 }
 
-float ObstacleManager::CreateRandomHeight_() const
+float ObstacleManager::CreateRandomHeight_(float difficulty) const
 {
-    // 40〜110px程度
-    return 40.0f + static_cast<float>(GetRand(70));
+    // 難易度が上がるほど、少しだけ高い障害物も出やすくする
+    float minHeight = 40.0f;
+    float maxHeight = 100.0f + difficulty * 30.0f;
+
+    if (maxHeight > 140.0f)
+    {
+        maxHeight = 140.0f;
+    }
+
+    const int range = static_cast<int>(maxHeight - minHeight);
+    return minHeight + static_cast<float>(GetRand(range));
 }

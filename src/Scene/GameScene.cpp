@@ -16,6 +16,7 @@ void GameScene::Enter()
     m_scrollSpeed = BASE_SCROLL_SPEED;
     m_scrollOffset = 0.0f;
     m_elapsedTime = 0.0f;
+    m_difficulty = 0.0f;
     m_isGameOver = false;
 
     m_background.Reset();
@@ -46,33 +47,23 @@ void GameScene::Draw()
     m_obstacleManager.Draw();
     m_player.Draw();
 
-    DrawFormatString(24, 24, GetColor(255, 255, 255), "SCORE : %.0f", m_distance);
-    DrawString(24, 56, "Week5 Day6 - Parallax", GetColor(220, 220, 220));
-    DrawString(24, 88, "Space : Jump / Hold to jump higher", GetColor(220, 220, 220));
-    DrawString(24, 120, "Hit obstacle : GameOver", GetColor(220, 220, 220));
-
-    DrawFormatString(24, 176, GetColor(180, 180, 180), "PlayerY       : %.1f", m_player.GetY());
-    DrawFormatString(24, 208, GetColor(180, 180, 180), "VelocityY     : %.1f", m_player.GetVelocityY());
-    DrawFormatString(24, 240, GetColor(180, 180, 180), "Grounded      : %s", m_player.IsGrounded() ? "true" : "false");
-    DrawFormatString(24, 272, GetColor(180, 180, 180), "Holding       : %s", m_player.IsJumpHolding() ? "true" : "false");
-    DrawFormatString(24, 304, GetColor(180, 180, 180), "ScrollSpeed   : %.1f", m_scrollSpeed);
-    DrawFormatString(24, 336, GetColor(180, 180, 180), "ObstacleCount : %d", m_obstacleManager.GetObstacleCount());
+    DrawHud_();
 
     if (m_isGameOver)
     {
-        DrawBox(340, 260, 940, 420, GetColor(0, 0, 0), TRUE);
-        DrawString(560, 300, "GAME OVER", GetColor(255, 100, 100));
-        DrawString(450, 350, "PRESS DECIDE TO RESULT", GetColor(255, 255, 255));
+        DrawGameOver_();
     }
 }
 
 void GameScene::UpdateGame_(float dt, const Input& input)
 {
     m_player.Update(dt, input);
+
+    UpdateDifficulty_(dt);
     UpdateScroll_(dt);
 
     m_background.Update(dt, m_scrollSpeed);
-    m_obstacleManager.Update(dt, m_scrollSpeed);
+    m_obstacleManager.Update(dt, m_scrollSpeed, m_difficulty);
 
     if (m_obstacleManager.CheckCollision(m_player.GetAabb()))
     {
@@ -80,10 +71,20 @@ void GameScene::UpdateGame_(float dt, const Input& input)
     }
 }
 
-void GameScene::UpdateScroll_(float dt)
+void GameScene::UpdateDifficulty_(float dt)
 {
     m_elapsedTime += dt;
 
+    m_difficulty = m_elapsedTime / MAX_DIFFICULTY_TIME;
+
+    if (m_difficulty > 1.0f)
+    {
+        m_difficulty = 1.0f;
+    }
+}
+
+void GameScene::UpdateScroll_(float dt)
+{
     m_scrollSpeed = BASE_SCROLL_SPEED + m_elapsedTime * SPEED_UP_RATE;
 
     if (m_scrollSpeed > MAX_SCROLL_SPEED)
@@ -111,6 +112,34 @@ void GameScene::DrawGround_() const
         const int ix = static_cast<int>(x);
         DrawLine(ix, GROUND_Y, ix + 24, GROUND_Y - 20, GetColor(90, 140, 90));
     }
+}
+
+void GameScene::DrawHud_() const
+{
+    const int white = GetColor(255, 255, 255);
+    const int gray = GetColor(190, 190, 190);
+    const int panel = GetColor(0, 0, 0);
+
+    DrawBox(18, 18, 300, 116, panel, TRUE);
+    DrawFormatString(32, 32, white, "SCORE  %.0f", m_distance);
+    DrawFormatString(32, 64, gray, "SPEED  %.0f", m_scrollSpeed);
+    DrawFormatString(32, 92, gray, "TIME   %.1f", m_elapsedTime);
+}
+
+void GameScene::DrawGameOver_() const
+{
+    const int panel = GetColor(0, 0, 0);
+    const int white = GetColor(255, 255, 255);
+    const int red = GetColor(255, 100, 100);
+    const int gray = GetColor(200, 200, 200);
+
+    DrawBox(340, 220, 940, 470, panel, TRUE);
+    DrawLine(340, 220, 940, 220, red);
+    DrawLine(340, 470, 940, 470, red);
+
+    DrawString(545, 260, "GAME OVER", red);
+    DrawFormatString(500, 320, white, "FINAL SCORE : %.0f", m_distance);
+    DrawString(455, 385, "PRESS DECIDE TO RESULT", gray);
 }
 
 void GameScene::RequestGameOver_()

@@ -7,7 +7,7 @@ class ObstacleManager
 {
 public:
     void Reset();
-    void Update(float dt, float scrollSpeed);
+    void Update(float dt, float scrollSpeed, float difficulty);
     void Draw() const;
 
     bool CheckCollision(const Aabb& playerAabb) const;
@@ -17,8 +17,8 @@ public:
 private:
     void SpawnObstacle_();
     void RemoveDeadObstacles_();
-    float CreateNextSpawnInterval_() const;
-    float CreateRandomHeight_() const;
+    float CreateNextSpawnInterval_(float difficulty) const;
+    float CreateRandomHeight_(float difficulty) const;
 
 private:
     static constexpr float SCREEN_W = 1280.0f;
@@ -30,4 +30,5 @@ private:
 
     float m_spawnTimer = 0.0f;
     float m_nextSpawnInterval = 1.0f;
+    float m_currentDifficulty = 0.0f;
 };
