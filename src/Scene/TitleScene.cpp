@@ -59,7 +59,7 @@ void TitleScene::Draw()
 	DrawString(40, 170, "Jump: Space / PadA", gray);
 	DrawString(40, 200, "Variable Jump: Hold Space to jump higher", gray);
 	DrawString(40, 230, "Rule: Avoid triangle obstacles", gray);
-	DrawString(40, 260, "Hit Obstacle: GameOver", gray);
+	DrawString(40, 260, "Visual: Parallax background", gray);
 	DrawString(40, 290, "Decide: Launch", gray);
 	DrawString(40, 320, "Back: Esc/PadB (Debug)  F1: Toggle FPS  F2: Toggle LOW", gray);
 

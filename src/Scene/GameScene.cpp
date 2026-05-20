@@ -18,6 +18,7 @@ void GameScene::Enter()
     m_elapsedTime = 0.0f;
     m_isGameOver = false;
 
+    m_background.Reset();
     m_player.Reset(PLAYER_START_X, static_cast<float>(GROUND_Y));
     m_obstacleManager.Reset();
 }
@@ -38,7 +39,7 @@ void GameScene::Update(float dt, const Input& input)
 
 void GameScene::Draw()
 {
-    DrawBox(0, 0, SCREEN_W, SCREEN_H, GetColor(20, 20, 30), TRUE);
+    m_background.Draw();
 
     DrawGround_();
 
@@ -46,7 +47,7 @@ void GameScene::Draw()
     m_player.Draw();
 
     DrawFormatString(24, 24, GetColor(255, 255, 255), "SCORE : %.0f", m_distance);
-    DrawString(24, 56, "Week5 Day5 - Collision", GetColor(220, 220, 220));
+    DrawString(24, 56, "Week5 Day6 - Parallax", GetColor(220, 220, 220));
     DrawString(24, 88, "Space : Jump / Hold to jump higher", GetColor(220, 220, 220));
     DrawString(24, 120, "Hit obstacle : GameOver", GetColor(220, 220, 220));
 
@@ -69,6 +70,8 @@ void GameScene::UpdateGame_(float dt, const Input& input)
 {
     m_player.Update(dt, input);
     UpdateScroll_(dt);
+
+    m_background.Update(dt, m_scrollSpeed);
     m_obstacleManager.Update(dt, m_scrollSpeed);
 
     if (m_obstacleManager.CheckCollision(m_player.GetAabb()))

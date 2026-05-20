@@ -3,6 +3,7 @@
 #include "SceneContext.h"
 #include "../Game/Player.h"
 #include "../Game/ObstacleManager.h"
+#include "../Game/Background.h"
 
 class SceneManager;
 class Input;
@@ -36,6 +37,7 @@ private:
 private:
     SceneManager* m_mgr = nullptr;
 
+    Background m_background;
     Player m_player;
     ObstacleManager m_obstacleManager;
 

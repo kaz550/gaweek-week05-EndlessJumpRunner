@@ -75,6 +75,9 @@
     <ClCompile Include="src\Game\ObstacleManager.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="src\Game\Background.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Audio\Audio.h">
@@ -153,6 +156,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="src\Game\ObstacleManager.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Game\Background.h">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
